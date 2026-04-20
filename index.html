@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder Pro | Build Your Future</title>
+    <meta name="description" content="Create professional, ATS-friendly resumes in minutes with our modern resume builder.">
+    
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/templates.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar - Input Forms -->
+        <aside class="sidebar glass">
+            <div class="logo-container mb-4">
+                <span class="logo">RESUME PRO</span>
+            </div>
+
+            <div id="forms-container">
+                <!-- Personal Information -->
+                <section class="form-section glass">
+                    <div class="section-header" onclick="toggleSection('personal-form')">
+                        <div class="section-title">
+                            <i data-lucide="user"></i>
+                            <span>Personal Information</span>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div id="personal-form" class="section-body">
+                        <div class="input-group">
+                            <label>Profile Photo</label>
+                            <input type="file" id="profile-photo-input" accept="image/*">
+                        </div>
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="input-name" placeholder="John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label>Job Title</label>
+                            <input type="text" id="input-title" placeholder="Senior Software Engineer">
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="input-email" placeholder="john@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone</label>
+                            <input type="tel" id="input-phone" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="input-group">
+                            <label>Location</label>
+                            <input type="text" id="input-location" placeholder="New York, USA">
+                        </div>
+                        <div class="input-group">
+                            <label>LinkedIn</label>
+                            <input type="text" id="input-linkedin" placeholder="linkedin.com/in/johndoe">
+                        </div>
+                        <div class="input-group">
+                            <label>GitHub/Website</label>
+                            <input type="text" id="input-github" placeholder="github.com/johndoe">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Summary -->
+                <section class="form-section glass">
+                    <div class="section-header" onclick="toggleSection('summary-form')">
+                        <div class="section-title">
+                            <i data-lucide="file-text"></i>
+                            <span>Profile Summary</span>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div id="summary-form" class="section-body">
+                        <textarea id="input-summary" rows="4" placeholder="Briefly describe your professional background and key strengths..."></textarea>
+                        <div class="analysis-btn-group">
+                            <button class="btn btn-outline btn-sm" onclick="improveContent('summary')">
+                                <i data-lucide="sparkles"></i> Improve
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="checkPlagiarism('summary')">
+                                <i data-lucide="search"></i> Check Plagiarism
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Experience -->
+                <section class="form-section glass">
+                    <div class="section-header" onclick="toggleSection('experience-form')">
+                        <div class="section-title">
+                            <i data-lucide="briefcase"></i>
+                            <span>Work Experience</span>
+                        </div>
+                        <i data-lucide="plus" class="add-btn" onclick="addExperience(event)"></i>
+                    </div>
+                    <div id="experience-form" class="section-body list-container">
+                        <!-- Dynamic items will go here -->
+                    </div>
+                </section>
+
+                <!-- Education -->
+                <section class="form-section glass">
+                    <div class="section-header" onclick="toggleSection('education-form')">
+                        <div class="section-title">
+                            <i data-lucide="graduation-cap"></i>
+                            <span>Education</span>
+                        </div>
+                        <i data-lucide="plus" class="add-btn" onclick="addEducation(event)"></i>
+                    </div>
+                    <div id="education-form" class="section-body list-container">
+                        <!-- Dynamic items will go here -->
+                    </div>
+                </section>
+
+                <!-- Skills -->
+                <section class="form-section glass">
+                    <div class="section-header" onclick="toggleSection('skills-form')">
+                        <div class="section-title">
+                            <i data-lucide="award"></i>
+                            <span>Skills</span>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div id="skills-form" class="section-body">
+                        <input type="text" id="input-skills" placeholder="React, Node.js, Python, Figma (comma separated)">
+                    </div>
+                </section>
+
+                <!-- Projects -->
+                <section class="form-section glass">
+                    <div class="section-header" onclick="toggleSection('projects-form')">
+                        <div class="section-title">
+                            <i data-lucide="layers"></i>
+                            <span>Projects</span>
+                        </div>
+                        <i data-lucide="plus" class="add-btn" onclick="addProject(event)"></i>
+                    </div>
+                    <div id="projects-form" class="section-body list-container">
+                        <!-- Dynamic items will go here -->
+                    </div>
+                </section>
+
+                <!-- Languages -->
+                <section class="form-section glass">
+                    <div class="section-header" onclick="toggleSection('languages-form')">
+                        <div class="section-title">
+                            <i data-lucide="languages"></i>
+                            <span>Languages</span>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div id="languages-form" class="section-body">
+                        <input type="text" id="input-languages" placeholder="English (Native), French (B2)">
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- Main Content - Preview -->
+        <main class="main-content">
+            <nav class="navbar glass">
+                <div class="nav-actions">
+                    <select id="template-select" class="glass">
+                        <option value="modern">Modern Professional</option>
+                        <option value="classic">Classic Elegant</option>
+                        <option value="creative">Creative Dynamic</option>
+                    </select>
+                    <button class="btn btn-icon glass" id="theme-toggle" title="Toggle Dark Mode">
+                        <i data-lucide="moon"></i>
+                    </button>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline" id="reset-btn">
+                        <i data-lucide="refresh-cw"></i> Reset
+                    </button>
+                    <button class="btn btn-primary" id="download-btn">
+                        <i data-lucide="download"></i> Download PDF
+                    </button>
+                </div>
+            </nav>
+
+            <div id="resume-preview-wrapper">
+                <div id="resume-preview" class="preview-container modern-template">
+                    <!-- Preview content generated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Comparison Modal -->
+    <div id="ai-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2><i data-lucide="sparkles"></i> Content AI Optimizer</h2>
+                <button class="close-btn" onclick="closeModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="comparison-grid">
+                    <div class="version-pane">
+                        <label>Original Content</label>
+                        <div id="original-text-display" class="text-box"></div>
+                    </div>
+                    <div class="version-pane">
+                        <label>AI Improved (ATS-Friendly)</label>
+                        <div id="improved-text-display" class="text-box highlight"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal()">Discard</button>
+                <button class="btn btn-primary" id="accept-ai-btn">Accept Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plagiarism Info Panel -->
+    <div id="plagiarism-panel" class="panel-overlay" style="display: none;">
+        <div class="panel-content glass">
+            <div class="panel-header">
+                <h3>Plagiarism Report</h3>
+                <button class="close-btn" onclick="closePlagiarismPanel()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="panel-body">
+                <div class="score-circle">
+                    <span id="plagiarism-score">100%</span>
+                    <small>Original</small>
+                </div>
+                <div id="plagiarism-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/pdf.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* A4 Page Formatting for Print */
+@media print {
+    body { background: none; }
+    .sidebar, .navbar { display: none !important; }
+    .main-content { padding: 0 !important; }
+    .preview-container {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Base Template Styles */
+.preview-container {
+    padding: 40px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-container h1 { font-size: 2.5rem; margin-bottom: 5px; }
+.preview-container h2 { font-size: 1.25rem; font-weight: 500; color: #666; margin-bottom: 20px; }
+.preview-container h3 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid #eee; padding-bottom: 5px; margin: 25px 0 15px 0; }
+
+.section-content { margin-bottom: 20px; }
+.content-item { margin-bottom: 15px; }
+.item-header { display: flex; justify-content: space-between; font-weight: 600; }
+.item-sub { display: flex; justify-content: space-between; color: #666; font-size: 0.9rem; font-style: italic; }
+.item-desc { margin-top: 5px; font-size: 0.95rem; white-space: pre-line; }
+
+.contact-info { display: flex; flex-wrap: wrap; gap: 15px; font-size: 0.9rem; color: #555; }
+.contact-item { display: flex; align-items: center; gap: 5px; }
+
+.profile-img-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #6366f1;
+}
+
+/* --- MODERN TEMPLATE --- */
+.modern-template {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    padding: 0;
+    min-height: 297mm;
+}
+
+.modern-template .sidebar-left {
+    background: #f8fafc;
+    padding: 40px 30px;
+    border-right: 1px solid #e2e8f0;
+}
+
+.modern-template .main-right {
+    padding: 40px;
+    background: #fff;
+}
+
+.modern-template h1 { color: #1e293b; font-size: 2.2rem; }
+.modern-template h3 { border-bottom: 2px solid #6366f1; color: #1e293b; }
+
+/* --- CLASSIC TEMPLATE --- */
+.classic-template {
+    text-align: center;
+    padding: 50px;
+}
+
+.classic-template .contact-info {
+    justify-content: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.classic-template h1 { font-family: 'Georgia', serif; font-size: 2.8rem; }
+.classic-template h3 { border-bottom: 1px solid #333; text-align: left; }
+.classic-template .item-header, .classic-template .item-desc { text-align: left; }
+
+/* --- CREATIVE TEMPLATE --- */
+.creative-template {
+    position: relative;
+    padding: 0;
+}
+
+.creative-template .header-accent {
+    background: linear-gradient(135deg, #6366f1 0%, #f43f5e 100%);
+    height: 200px;
+    width: 100%;
+    padding: 40px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.creative-template .header-accent h1, .creative-template .header-accent h2 { color: white; }
+.creative-template .header-accent .contact-info { color: rgba(255,255,255,0.9); }
+
+.creative-template .content-body {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.creative-template h3 { color: #f43f5e; border-bottom: 2px dashed #fcd34d; }
+.creative-template .full-width { grid-column: span 2; }
